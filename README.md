@@ -1,7 +1,3 @@
 # AGIT NUGRAHA
 
 NPM : 2514101030
-
-2514101030@student.unma.ac.id
-
-085156130270
