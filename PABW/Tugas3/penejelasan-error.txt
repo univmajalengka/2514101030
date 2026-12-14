@@ -1,0 +1,97 @@
+DOKUMENTASI DETEKSI DAN PERBAIKAN ERROR
+PROYEK PENGEMBANGAN APLIKASI BERBASIS WEB
+TUGAS 3
+
+------------------------------------------------------------------
+
+Nama Mahasiswa : Agit Nugraha
+NPM            : 2514101030
+Mata Kuliah    : Pengembangan Aplikasi Berbasis Web
+Semester       : 3
+
+------------------------------------------------------------------
+
+1. file Form-daftar.php
+   analisis  : Kesalahan penulisan DOCTYPE HTML
+   baris     : 1
+   kode awal : <DOCTYPE >
+   perbaikan : <!DOCTYPE html>
+
+2. file koneksi.php
+   analsiis  : for tidak terhubung dengan elemen input karena elemen input belum memiliki atribut id yang sesuai
+   baris     : 17-18
+   kode awal : <label for="nama">Nama: </label>
+               <input type="text" name="nama" placeholder="nama lengkap" />
+   perbaikan : <label for="nama">Nama: </label>
+               <input type="text" name="nama" id="nama" placeholder="nama lengkap" />
+
+3. file proses-pendaftaran-2.php
+   analsiis  : $_POST tidak dilengkapi validasi
+   baris     : 9-13
+   kode awal : $nama = $_POST['nama'];
+               $alamat = $_POST['alamat'];
+               $jk = $_POST['jenis_kelamin'];
+               $agama = $_POST['agama'];
+               $sekolah = $_POST['sekolah_asal'];
+   perbaikan : $nama = $_POST['nama'] ?? '';
+               $alamat = $_POST['alamat'] ?? '';
+               $jk = $_POST['jenis_kelamin'] ?? '';
+               $agama = $_POST['agama'] ?? '';
+               $sekolah = $_POST['sekolah_asal'] ?? '';
+
+4. file proses-pendaftaran-2.php
+   analsiis  : berpotensi menyebabkan SQL Injection
+   baris     : 16-29
+   kode awal : $sql = "INSERT INTO calon_siswa (nama, alamat, jenis_kelamin, agama, sekolah_asal) 
+               VALUE ('$nama', '$alamat', '$jk', '$agama', '$sekolah')";
+   perbaikan : $sql = "INSERT INTO calon_siswa //
+               (nama, alamat, jenis_kelamin, agama, sekolah_asal)
+               VALUES (?, ?, ?, ?, ?)";
+    
+               $stmt = mysqli_prepare($db, $sql);
+    
+               mysqli_stmt_bind_param(
+               $stmt,
+               "sssss",
+               $nama,
+               $alamat,
+               $jk,
+               $agama,
+               $sekolah
+
+5. file proses-pendaftaran-2.php
+   analisis  : eksekusi PHP masih dapat berlanjut setelah proses pengalihan
+   baris     : 35-45
+   kode awal : if($query) {
+                   header('Location: index.php?status=sukses');
+               } else {
+                   header('Location: index.php?status=gagal');
+               }
+   perbaikan : if($query) {
+                   header('Location: index.php?status=sukses');
+                   exit;
+               } else {
+                   header('Location: index.php?status=gagal');
+                   exit;
+               }
+
+6. file koneksi.php
+   analisis  : password pada koneksi harusnya kosong
+   baris     : 5
+   kode awal : $password = "12345";
+   perbaikan : $password = "";
+
+7. file proses-pendaftaran-2.php
+   analisis  : tidak ada index
+   baris     : 38-44
+   kode awal : header('Location: index.php?status=sukses');
+               header('Location: index.php?status=gagal');
+   perbaikan : header('Location: form_daftar.php?status=sukses');
+               header('Location: form_daftar.php?status=gagal');
+
+8. file form_daftar.php
+   analisis  : kesalahan tulis
+   baris     : 12
+   kode awal : <form action="proses-pendaftaran-2.php" method="POST">
+   perbaikan : <form action="proses_pendaftaran_2.php" method="POST">
+
