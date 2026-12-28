@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rani Minang menyajikan masakan khas Padang dengan bumbu pilihan.">
+    <title>Rani Minang | Masakan Padang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero" id="beranda">
+        <div class="hero-content">
+            <p class="eyebrow">Masakan khas Minang</p>
+            <h1>Rani Minang</h1>
+            <p class="hero-subtitle">Rasa nikmat, bumbu pilihan.</p>
+            <a class="button button-primary" href="pemesanan.php">Pesan Sekarang</a>
+        </div>
+    </header>
+
+    <nav class="navbar" aria-label="Navigasi utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#about">Tentang Kami</a>
+        <a href="#menu">Menu</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#video">Video</a>
+        <a href="pemesanan.php">Pemesanan</a>
+    </nav>
+
+    <main class="page-content">
+        <section class="section menu-section" id="menu">
+            <div class="section-heading">
+                <p class="eyebrow">Pilihan kami</p>
+                <h2>Daftar Paket</h2>
+                <p>Pilih paket masakan favoritmu saat melakukan pemesanan.</p>
+            </div>
+
+            <div class="menu-grid">
+                <article class="menu-card">
+                    <img src="assets/rendang.jpg" alt="Rendang" loading="lazy">
+                    <div class="menu-card-body">
+                        <h3>Paket Rendang</h3>
+                        <p class="price">Rp 15.000</p>
+                    </div>
+                </article>
+
+                <article class="menu-card">
+                    <img src="assets/daging-cincang.webp" alt="Daging cincang" loading="lazy">
+                    <div class="menu-card-body">
+                        <h3>Paket Cincang</h3>
+                        <p class="price">Rp 10.000</p>
+                    </div>
+                </article>
+
+                <article class="menu-card">
+                    <img src="assets/ikan-kembung.webp" alt="Ikan kembung" loading="lazy">
+                    <div class="menu-card-body">
+                        <h3>Paket Ikan Kembung</h3>
+                        <p class="price">Rp 15.000</p>
+                    </div>
+                </article>
+
+                <article class="menu-card">
+                    <img src="assets/ayam-goreng.webp" alt="Ayam goreng" loading="lazy">
+                    <div class="menu-card-body">
+                        <h3>Paket Ayam Goreng</h3>
+                        <p class="price">Rp 16.000</p>
+                    </div>
+                </article>
+            </div>
+            <div class="section-action">
+                <a class="button button-primary" href="pemesanan.php">Pesan Paket</a>
+            </div>
+        </section>
+
+        <section class="section about-section" id="about">
+            <div class="about-copy">
+                <p class="eyebrow">Tentang kami</p>
+                <h2>Cita Rasa Masakan Padang</h2>
+                <p>Kami menyajikan masakan khas Padang dengan bumbu pilihan dan rasa yang nikmat langsung dari orang Padang asli.</p>
+                <p><strong>Alamat:</strong> Jl. Raya Kadipaten Timur, Dawuan, Kec. Dawuan, Kabupaten Majalengka, Jawa Barat.</p>
+                <p><strong>Jam buka:</strong> 07.00–21.00</p>
+            </div>
+            <div class="about-photo">
+                <img src="assets/photo-warung.webp" alt="Tampak depan Rumah Makan Rani Minang" loading="lazy">
+            </div>
+        </section>
+
+        <section class="section gallery-section" id="galeri">
+            <div class="section-heading">
+                <p class="eyebrow">Dari dapur kami</p>
+                <h2>Galeri</h2>
+            </div>
+            <div class="gallery-grid">
+                <img src="assets/ayam-goreng.webp" alt="Ayam goreng" loading="lazy">
+                <img src="assets/daging-cincang.webp" alt="Masakan daging cincang" loading="lazy">
+                <img src="assets/ikan-kembung.webp" alt="Ikan kembung" loading="lazy">
+            </div>
+        </section>
+
+        <section class="section video-section" id="video">
+            <div class="section-heading">
+                <p class="eyebrow">Video</p>
+                <h2>Kenali Rani Minang</h2>
+                <p>Simak video tentang Rani Minang.</p>
+            </div>
+            <div class="video-frame">
+                <iframe
+                    src="https://www.youtube.com/embed/Squ7m3FW5kE"
+                    title="Video Rani Minang"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+
+        <section class="order-cta" id="pemesanan">
+            <div>
+                <p class="eyebrow">Melayani pesanan</p>
+                <h2>Siap menikmati masakan Rani Minang?</h2>
+                <p>Isi data pemesan, pilih paket, dan tentukan jumlahnya pada halaman pemesanan.</p>
+            </div>
+            <a class="button button-light" href="pemesanan.php">Buat Pesanan</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Rani Minang. Masakan Padang.</p>
+        <a href="https://wa.me/6285156130270" target="_blank" rel="noopener">Pelayanan WhatsApp</a>
+    </footer>
+</body>
+</html>
